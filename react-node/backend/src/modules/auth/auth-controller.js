@@ -9,7 +9,12 @@ const handleLogin = asyncHandler(async (req, res) => {
     clearAllCookies(res);
     setAllCookies(res, accessToken, refreshToken, csrfToken);
 
-    res.json(accountBasic);
+    res.json({
+    accessToken,
+    refreshToken,
+    csrfToken,
+    accountBasic
+  });
 });
 
 const handleLogout = asyncHandler(async (req, res) => {
